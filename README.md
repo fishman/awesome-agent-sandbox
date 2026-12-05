@@ -26,6 +26,8 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 
 - **[bromure](https://github.com/rderaison/bromure)** - macOS app by Renaud Deraison (Nessus). Disposable Linux VMs via Virtualization.framework, destroyed on window close. Focus on web browsing and agentic coding in the same sandbox. Host-side MITM proxy swaps fake credentials for real ones - secrets never enter the VM. Supply-chain scanning, prompt-injection detection, multi-model panel. Claude Code, Codex. macOS 14+, Apple Silicon.
 
+- **[kumoba](https://github.com/Parassharmaa/kumoba)** - A daemon that runs each sandbox as a VM with its own kernel: libkrun on Apple Silicon (Hypervisor.framework) and Linux KVM, plus macOS guests via Virtualization.framework. About half a second to the first command on an Apple Silicon Mac. Persistent per-sandbox disks, egress modes `open`/`allowlist`/`blocked` changeable while running with a log of every connection, secrets swapped in on the host so the guest only sees placeholders. Default image has a Linux desktop with Chromium that agents drive from the CLI (`screenshot`, `ui-tree`, `click`, `type`, `key`) with a browser live view. CLI, TypeScript SDK, Rust crate, HTTP API, and an agent skill for Claude Code, Codex and Cursor.
+
 ## Container Sandboxes
 
 - **[agent-sandbox](https://github.com/thomaspeklak/agent-sandbox)** - Rust CLI (`ags`), rootless Podman containers. Supports Claude, Codex, Gemini, OpenCode, Pi, and interactive shells. Hardened lockdown mode for untrusted repos (no secrets, no SSH agent, no host bridges). Clipboard bridge, OAuth proxy, browser sidecar, host UI via Glimpse. TOML config with per-repo overlays.
@@ -75,6 +77,7 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 | strangeClaw | Firecracker | VM boot | Via request broker | Via broker | Per-session VM | Autonomous |
 | matchlock | Firecracker + VZ | Sub-second | OCI images, overlay mounts | MITM proxy, allowlist | Ephemeral, vanishes on cleanup | Claude Code, Codex |
 | bromure | VZ.framework (macOS) | VM boot | Disposable VM, destroyed on close | MITM proxy, domain allowlist | Ephemeral | Claude Code, Codex |
+| kumoba | libkrun VM (HVF/KVM), VZ for macOS guests | ~0.5s | Per-sandbox disk, file API, export/import | open/allowlist/blocked, live changes, host-side secrets | Persistent VMs | Claude Code, Codex, Cursor (skill), any CLI |
 | agent-sandbox (thomaspeklak) | Rootless Podman | Seconds | Bind-mount repo | Configurable bridges | Persistent volumes | Claude, Codex, Gemini, Pi, OpenCode |
 | yolobox | Docker | Seconds | Project dir only, home stays on host | Optional (`--no-network`) | Persistent volumes | Claude Code, Codex, Gemini, OpenCode, Copilot, Pi |
 | hort | OCI container (user namespaces) | Seconds | Git worktree (throwaway branch) | Egress allowlist | Disposable worktree | Claude Code, Aider, Gemini CLI |
