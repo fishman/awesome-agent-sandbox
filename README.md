@@ -12,6 +12,8 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 
 - **[agent-vm](https://github.com/wirenboard/agent-vm)** - Per-project libkrun microVMs. ~2s boot. Bind-mounts project at host path. OAuth tokens never enter the VM - a TLS-intercept proxy substitutes real bearer tokens for placeholders on outbound requests. Per-launch GitHub repo allow-listing. Chrome DevTools MCP with CA injection. Linux, requires `/dev/kvm`.
 
+- **[LibreSBX](https://github.com/lirazsiri/libresbx)** - Local CLI for Claude Code, Codex and OpenCode on Apple silicon Macs and Linux with KVM. Each agent works on a private Git copy in a persistent Microsandbox microVM. Commits come back for review. Supported sign-ins keep the real token on the host.
+
 - **[drydock](https://github.com/sricola/drydock)** - Apple container runtime (macOS 26+, Apple Silicon). Per-task throwaway VMs - nothing survives between tasks. Agent never gets your real API key (short-lived, budget-capped token only). Deny-by-default egress with allowlist for package registries. Only a `git diff` leaves the sandbox; nothing reaches origin without approval. Red-team tests included.
 
 - **[CubeSandbox](https://github.com/tektite-io/CubeSandbox)** - Tencent-built KVM microVMs via RustVMM. <60ms cold start, <5MB overhead per instance. E2B SDK-compatible drop-in. Copy-on-write snapshots, clone, rollback at millisecond granularity. eBPF-based network isolation. Linux x86_64 + KVM. Production-validated at Tencent Cloud.
@@ -68,6 +70,7 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 | microsandbox | libkrun microVM | <100ms | OCI volumes | Egress controls | COW snapshots | Any CLI (SDK) |
 | CelestoAI/SmolVM | Firecracker/QEMU/libkrun | ~500ms | Mount read-only, opt-in writable | Egress controls | Snapshots | Claude Code, Codex, Pi |
 | agent-vm | libkrun microVM | ~2s | Bind-mount at host path | Egress groups, proxy-intercept | Per-project VM | Claude Code, Codex, OpenCode |
+| LibreSBX | Microsandbox microVM | Unspecified | Private copy in Git projects | Optional offline mode | Persistent | Claude Code, Codex, OpenCode |
 | drydock | Apple container | VM boot | Disposable copy, diff-only output | Deny-by-default, allowlist | Throwaway VMs | Claude Code |
 | CubeSandbox | KVM (RustVMM) | <60ms | API/SDK file upload | eBPF (CubeVS) | COW snapshots, clone | E2B-compatible |
 | sand | Apple container | VM boot | APFS COW clone | Host default | Disposable | Claude Code |
