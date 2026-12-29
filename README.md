@@ -12,7 +12,7 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 
 - **[agent-vm](https://github.com/wirenboard/agent-vm)** - Per-project libkrun microVMs. ~2s boot. Bind-mounts project at host path. OAuth tokens never enter the VM - a TLS-intercept proxy substitutes real bearer tokens for placeholders on outbound requests. Per-launch GitHub repo allow-listing. Chrome DevTools MCP with CA injection. Linux, requires `/dev/kvm`.
 
-- **[LibreSBX](https://github.com/lirazsiri/libresbx)** - Local CLI for Claude Code, Codex and OpenCode on Apple silicon Macs and Linux with KVM. Each agent works on a private Git copy in a persistent Microsandbox microVM. Commits come back for review. Supported sign-ins keep the real token on the host.
+- **[LibreSBX](https://github.com/lirazsiri/libresbx)** - Runs Claude Code, Codex or OpenCode in a persistent Microsandbox VM on Apple silicon Macs, Linux with KVM and x64 Windows. From a full Git clone, the agent edits a private copy. LibreSBX fetches its commits for review and leaves local edits in place. The built-in Claude template keeps the subscription token on the host.
 
 - **[drydock](https://github.com/sricola/drydock)** - Apple container runtime (macOS 26+, Apple Silicon). Per-task throwaway VMs - nothing survives between tasks. Agent never gets your real API key (short-lived, budget-capped token only). Deny-by-default egress with allowlist for package registries. Only a `git diff` leaves the sandbox; nothing reaches origin without approval. Red-team tests included.
 
