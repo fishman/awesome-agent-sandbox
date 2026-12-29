@@ -15,6 +15,7 @@ Portable, lightweight, self-contained sandboxes for AI coding agents - microVMs,
 - **[drydock](https://github.com/sricola/drydock)** - Apple container runtime (macOS 26+, Apple Silicon). Per-task throwaway VMs - nothing survives between tasks. Agent never gets your real API key (short-lived, budget-capped token only). Deny-by-default egress with allowlist for package registries. Only a `git diff` leaves the sandbox; nothing reaches origin without approval. Red-team tests included.
 
 - **[CubeSandbox](https://github.com/tektite-io/CubeSandbox)** - Tencent-built KVM microVMs via RustVMM. <60ms cold start, <5MB overhead per instance. E2B SDK-compatible drop-in. Copy-on-write snapshots, clone, rollback at millisecond granularity. eBPF-based network isolation. Linux x86_64 + KVM. Production-validated at Tencent Cloud.
+- **[ChronoVM](https://chronovm.com)** - Hardware KVM microVMs for parallel AI agent swarms: ~2 ms live RAM+disk Merkle forks (2.75 ms 4-vCPU/8 GiB SMP), 50 ms 3-way ChronoFS merge, zero-reboot live CPU/RAM scaling (`virtio-balloon`), Tier 0 Wasm isolates, `$0/hr` HITL freeze, Open-Proof AnTT verification, and Streamable HTTP MCP (`https://chronovm.com/mcp`, [SDKs & proofs](https://github.com/apenugon/chronovm)).
 
 - **[sand](https://github.com/banksean/sand)** - Apple container CLI (macOS 26+, Apple Silicon). APFS copy-on-write clones of your project. Commands: `sand new -a claude`, `sand shell`, `sand git status`. Native Apple virtualization, no Docker dependency.
 
